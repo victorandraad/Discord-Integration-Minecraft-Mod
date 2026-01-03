@@ -1,0 +1,13 @@
+{
+  "itemGroup.discordintegrationmod": "Example Mod Tab",
+  "block.discordintegrationmod.example_block": "Example Block",
+  "item.discordintegrationmod.example_item": "Example Item",
+
+  "discordintegrationmod.configuration.title": "Discord Integration Mod Configs",
+  "discordintegrationmod.configuration.section.discordintegrationmod.common.toml": "Discord Integration Mod Configs",
+  "discordintegrationmod.configuration.section.discordintegrationmod.common.toml.title": "Discord Integration Mod Configs",
+  "discordintegrationmod.configuration.items": "Item List",
+  "discordintegrationmod.configuration.logDirtBlock": "Log Dirt Block",
+  "discordintegrationmod.configuration.magicNumberIntroduction": "Magic Number Text",
+  "discordintegrationmod.configuration.magicNumber": "Magic Number"
+}
