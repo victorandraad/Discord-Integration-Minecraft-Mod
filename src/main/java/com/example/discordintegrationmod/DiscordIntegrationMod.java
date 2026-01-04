@@ -170,7 +170,7 @@ public class DiscordIntegrationMod {
             nowTick = 0;
 
             String status = performanceService.checkServerStatus();
-            discordService.sendMessage("📊 **Relatório Automático:**\n" + status);
+            discordService.sendMessageToDeveloper(status);
         }
     }
 }

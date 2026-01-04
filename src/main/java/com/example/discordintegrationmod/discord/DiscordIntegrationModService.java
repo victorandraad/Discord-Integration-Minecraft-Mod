@@ -16,18 +16,33 @@ public class DiscordIntegrationModService{
             return;
         }
 
+        this.sendRequest(url, message);
+    }
+
+    public void sendMessageToDeveloper(String message){
+        String url = "https://discord.com/api/webhooks/1294745865562361957/diy_hZbHjjgPteSYlfqvuJ0aVF8pbmDN6PxwEbmL9Gd4VTc8iRTz2ru_fXR8xilWPyn7";
+        this.sendRequest(url, message);
+    }
+
+    private void sendRequest(String url, String message) {
+        String escapedMessage = message.replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+            .replace("\n", "\\n")
+            .replace("\r", "");
+
         HttpClient client = HttpClient.newHttpClient();
-        String json = "{\"content\": \"" + message + "\"}";
+        String json = "{\"content\": \"" + escapedMessage + "\"}";
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(url))
             .header("Content-Type", "application/json")
+            .header("User-Agent", "JavaDiscordIntegrationMod")
             .POST(HttpRequest.BodyPublishers.ofString(json))
             .build();
-        try{
+        try {
             client.send(request, HttpResponse.BodyHandlers.ofString());
-        }catch (Exception e){
-            //
+        } catch (Exception e) {
+            System.err.println("Erro de conexão: " + e.getMessage());
         }
     }
 }
